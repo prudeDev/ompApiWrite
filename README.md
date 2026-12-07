@@ -389,3 +389,13 @@ php plugins/generic/ompApiWrite/tools/importPresses.php admin presses.csv
   publicación por formato, derechos de venta): por ahora solo se gestionan
   desde la interfaz de OMP.
 - **Catálogo destacado / novedades:** se gestionan desde la interfaz.
+
+## Autor y licencia
+
+- **Autor:** David Prudencio
+- **Copyright:** © 2026 VLIM
+- **Licencia:** GNU General Public License v3 (GPLv3). Texto completo: <https://www.gnu.org/licenses/gpl-3.0.html>.
+
+Este plugin extiende una aplicación de PKP publicada bajo GPLv3, por lo que se
+distribuye con la misma licencia. Si se entrega a otra entidad, debe ir
+acompañado de su código fuente, de este aviso y del texto de la licencia.
