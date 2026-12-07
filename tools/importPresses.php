@@ -3,6 +3,10 @@
 /**
  * @file plugins/generic/ompApiWrite/tools/importPresses.php
  *
+ * Copyright (c) 2026 VLIM
+ * Author: David Prudencio
+ * Distributed under the GNU GPL v3. See <https://www.gnu.org/licenses/>.
+ *
  * Carga masiva de editoriales (presses) en OMP 3.3 desde un archivo CSV.
  *
  * Uso (desde la raíz de OMP):
