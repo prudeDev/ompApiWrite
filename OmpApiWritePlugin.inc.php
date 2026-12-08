@@ -125,6 +125,7 @@ class OmpApiWritePlugin extends GenericPlugin {
 		$this->addAuthorEndpoints($endpoints, $base, $roles);
 		$this->addChapterEndpoints($endpoints, $base, $roles);
 		$this->addFormatEndpoints($endpoints, $base, $roles);
+		$this->addConfigEndpoints($endpoints, $base, $roles);
 
 		return false;
 	}
@@ -225,6 +226,20 @@ class OmpApiWritePlugin extends GenericPlugin {
 
 		$this->route($endpoints, 'POST', $base . '/bulk', $controller, 'bulkAdd', $roles);
 		$this->route($endpoints, 'GET', $base . '/export', $controller, 'export', $roles);
+	}
+
+	/**
+	 * Official plugins configuration and native export (static segments,
+	 * no clash with "/books/{submissionId}").
+	 */
+	protected function addConfigEndpoints(&$endpoints, $base, $roles) {
+		$this->import('api.v1.submissions.PluginConfigController');
+		$controller = new PluginConfigController();
+		$books = $base . '/books';
+
+		$this->route($endpoints, 'GET', $books . '/config', $controller, 'getConfig', $roles);
+		$this->route($endpoints, 'PUT', $books . '/config/{plugin:[a-zA-Z]+}', $controller, 'updateConfig', $roles);
+		$this->route($endpoints, 'POST', $books . '/export/native', $controller, 'exportNative', $roles);
 	}
 
 	/**

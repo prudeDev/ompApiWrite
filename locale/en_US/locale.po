@@ -130,3 +130,36 @@ msgstr "crossmarkUpdates must be a list."
 
 msgid "plugins.generic.ompApiWrite.crossmark.item"
 msgstr "Update {$n}: needs type ({$types}), a valid doi and date as YYYY-MM-DD."
+
+msgid "plugins.generic.ompApiWrite.config.bool"
+msgstr "{$name} must be true or false."
+
+msgid "plugins.generic.ompApiWrite.config.doiPrefix"
+msgstr "{$name} must be a DOI prefix (10.xxxx)."
+
+msgid "plugins.generic.ompApiWrite.config.suffix"
+msgstr "{$name} must be one of: {$values}."
+
+msgid "plugins.generic.ompApiWrite.config.string"
+msgstr "{$name} must be text up to 255 characters."
+
+msgid "plugins.generic.ompApiWrite.config.settings"
+msgstr "settings must be an object."
+
+msgid "plugins.generic.ompApiWrite.config.unknownSetting"
+msgstr "The setting {$name} cannot be changed through the API."
+
+msgid "plugins.generic.ompApiWrite.config.unknownPlugin"
+msgstr "Plugin not available through the API."
+
+msgid "plugins.generic.ompApiWrite.config.notInstalled"
+msgstr "The plugin is not installed in OMP."
+
+msgid "plugins.generic.ompApiWrite.export.ids"
+msgstr "submissionIds must be a list of 1 to 50 ids."
+
+msgid "plugins.generic.ompApiWrite.export.notFound"
+msgstr "Book {$id} does not exist in this press."
+
+msgid "plugins.generic.ompApiWrite.export.failed"
+msgstr "The native export returned no XML."

@@ -379,6 +379,26 @@ php plugins/generic/ompApiWrite/tools/importPresses.php admin presses.csv
 
 ---
 
+## Configuración de plugins oficiales
+
+| Método | Ruta | Hace |
+|---|---|---|
+| `GET` | `/submissions/books/config` | Estado y ajustes de los plugins oficiales, OAI y sitemap |
+| `PUT` | `/submissions/books/config/{plugin}` | Habilita o deshabilita (`enabled`) y cambia `settings` |
+| `POST` | `/submissions/books/export/native` | Devuelve el XML de la exportación nativa de `submissionIds` (1 a 50) |
+
+`{plugin}` es uno de: `doi`, `googleScholar`, `dublinCore`, `webFeed`, `acron` u `oai` (este solo acepta `enabled`).
+Solo se pueden cambiar los ajustes de esta lista; cualquier otro se rechaza con 400:
+
+- `doi`: `doiPrefix` (10.xxxx), `doiSuffix` (`default`, `pattern`, `customId`), `enablePublicationDoi`, `enableChapterDoi`, `enableRepresentationDoi`, `enableSubmissionFileDoi` y los patrones `doi*SuffixPattern`.
+
+El sitemap es parte de OMP y siempre está activo; la respuesta solo da su URL.
+
+```json
+PUT /api/v1/submissions/books/config/doi
+{ "enabled": true, "settings": { "doiPrefix": "10.35429", "doiSuffix": "customId", "enableChapterDoi": true } }
+```
+
 ## Notas y límites
 
 - **Versión:** solo funciona con OMP 3.3.x. La API interna cambió en 3.4.
