@@ -87,8 +87,8 @@ class ChapterWriteController {
 		if (isset($params['authorIds'])) {
 			$this->setChapterAuthors($chapterId, $params['authorIds']);
 		}
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store($chapterDao, $chapterId, $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store($chapterDao, $chapterId, $params['doi']);
 		}
 
 		$chapter = $chapterDao->getChapter($chapterId, $publication->getId());
@@ -138,8 +138,8 @@ class ChapterWriteController {
 		if (array_key_exists('authorIds', $params)) {
 			$this->setChapterAuthors($chapter->getId(), (array) $params['authorIds']);
 		}
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store($chapterDao, $chapter->getId(), $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store($chapterDao, $chapter->getId(), $params['doi']);
 		}
 
 		$chapter = $chapterDao->getChapter($chapter->getId(), $publication->getId());
@@ -228,8 +228,8 @@ class ChapterWriteController {
 			}
 		}
 
-		if (DoiHelper::requested($params)) {
-			$doiError = DoiHelper::validate($params['doi'], $context->getId(), $chapter ? DoiHelper::get($chapter) : null);
+		if (OmpApiWriteDoi::requested($params)) {
+			$doiError = OmpApiWriteDoi::validate($params['doi'], $context->getId(), $chapter ? OmpApiWriteDoi::get($chapter) : null);
 			if ($doiError) {
 				$errors['doi'] = array($doiError);
 			}

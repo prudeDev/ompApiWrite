@@ -20,6 +20,7 @@
 
 import('classes.core.Services');
 import('plugins.generic.ompApiWrite.classes.BookApiHelper');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteSchema');
 
 // ORCID public API — readable without OAuth, unlike the member API.
 define('OMPAPI_ORCID_PUBLIC_API', 'https://pub.orcid.org/');
@@ -194,6 +195,24 @@ class AuthorWriteController {
 				if (!empty($bad)) {
 					$errors[$field] = array(__('plugins.generic.ompApiWrite.locale.unsupported', array('locales' => implode(', ', $bad))));
 				}
+			}
+		}
+		// Only the ORCID OAuth flow of ompIntegraciones may set it.
+		unset($params['orcidAuthenticated']);
+		if (array_key_exists('rorId', $params)) {
+			$ror = OmpApiWriteSchema::readRor($params['rorId']);
+			if ($ror === false) {
+				$errors['rorId'] = array(__('plugins.generic.ompApiWrite.ror.invalid'));
+			} else {
+				$params['rorId'] = $ror;
+			}
+		}
+		if (array_key_exists('creditRoles', $params)) {
+			$params['creditRoles'] = OmpApiWriteSchema::readCreditRoles($params['creditRoles'], $invalid);
+			if ($invalid) {
+				$errors['creditRoles'] = array(__('plugins.generic.ompApiWrite.credit.invalid', array(
+					'values' => implode(', ', $invalid), 'roles' => implode(', ', OmpApiWriteSchema::CREDIT_ROLES),
+				)));
 			}
 		}
 		if (!empty($errors)) {

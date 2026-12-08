@@ -165,7 +165,9 @@ POST /submissions/books/series
 | `seriesPosition` | string | Ej. `"Vol. 3"` |
 | `datePublished` | `AAAA-MM-DD` | Si es futura, al publicar el libro queda **programado** |
 | `licenseUrl`, `copyrightYear`, `citationsRaw` | | |
-| `doi` | string | `10.xxxx/...`. Se valida que no esté repetido en la editorial. Enviar `""` lo borra |
+| `doi` | string | `10.xxxx/...`, también como `https://doi.org/…` o `doi:…` (se guarda sin prefijo). Se valida que no esté repetido en la editorial. Enviar `""` lo borra |
+| `funders` | lista | Financiadores: `[{"name": "CONAHCYT", "funderId": "10.13039/501100003141", "awards": ["A-123"]}]`. `funderId` (Funder Registry) y `awards` son opcionales; un texto suelto se toma como nombre |
+| `crossmarkUpdates` | lista | Solo para una fe de erratas, retractación, etc.: `[{"type": "erratum", "doi": "10.xxxx/obra-corregida", "date": "AAAA-MM-DD"}]` |
 | `coverImageTemporaryFileId` | int | Portada (GIF, JPG, PNG o WEBP). OMP genera la miniatura |
 | `coverImageAltText` | string | Texto alternativo de la portada |
 | `coverImageLocale` | string | Idioma de la portada (por defecto, el del libro) |
@@ -248,6 +250,8 @@ Respuesta `201`: el libro completo, el mismo cuerpo que devuelve `GET
 | `email` | **Obligatorio** en OMP |
 | `country` | Código ISO de 2 letras, ej. `MX` |
 | `orcid` | iD o URL. Se guarda como `https://orcid.org/…` |
+| `rorId` | ROR de la afiliación, URL o solo el id (`03yrm5c26`). Se guarda como `https://ror.org/…` |
+| `creditRoles` | Lista de roles CRediT: `conceptualization`, `data-curation`, `formal-analysis`, `funding-acquisition`, `investigation`, `methodology`, `project-administration`, `resources`, `software`, `supervision`, `validation`, `visualization`, `writing-original-draft`, `writing-review-editing` (también en inglés, ej. `"Writing – original draft"`) |
 | `isVolumeEditor` | `true` para un editor del volumen (libros `edited`) |
 | `userGroupId` | Opcional. Por defecto, el grupo "Volume editor" o "Author" según `isVolumeEditor` |
 | `seq`, `includeInBrowse` | |
@@ -380,7 +384,9 @@ php plugins/generic/ompApiWrite/tools/importPresses.php admin presses.csv
 - **Versión:** solo funciona con OMP 3.3.x. La API interna cambió en 3.4.
 - **DOI:** para que el DOI se muestre en el catálogo, habilita el plugin DOI de
   OMP (*Ajustes → Sitio web → Plugins → Identificadores públicos*). Guardar el
-  DOI en OMP no lo registra en Crossref.
+  DOI en OMP no lo registra en Crossref: eso lo hace el plugin ompIntegraciones.
+- **ORCID autenticado:** `orcidAuthenticated` no se puede escribir por esta
+  API; solo lo marca el flujo OAuth de ompIntegraciones.
 - **Sin transacciones:** el alta de un libro valida todo antes de escribir,
   pero si falla algo del servidor a mitad de camino (disco, base de datos),
   puede quedar un libro incompleto. En ese caso, revísalo con `GET` y

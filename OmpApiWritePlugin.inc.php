@@ -34,6 +34,9 @@ class OmpApiWritePlugin extends GenericPlugin {
 			// Every press created from now on starts with this plugin (and DOI)
 			// enabled. See enableForNewContext().
 			HookRegistry::register('Context::add', array($this, 'enableForNewContext'));
+			// ROR, CRediT, funders and Crossmark updates. See OmpApiWriteSchema.
+			$this->import('classes.OmpApiWriteSchema');
+			OmpApiWriteSchema::register();
 		}
 		return $success;
 	}

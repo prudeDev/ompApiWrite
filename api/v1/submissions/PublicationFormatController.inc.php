@@ -101,8 +101,8 @@ class PublicationFormatController {
 		$this->applyParams($format, $params, $locale);
 		$formatId = $formatDao->insertObject($format);
 
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store($formatDao, $formatId, $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store($formatDao, $formatId, $params['doi']);
 		}
 
 		$format = $formatDao->getById($formatId, $publication->getId());
@@ -144,8 +144,8 @@ class PublicationFormatController {
 
 		$formatDao = DAORegistry::getDAO('PublicationFormatDAO'); /* @var $formatDao PublicationFormatDAO */
 		$formatDao->updateObject($format);
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store($formatDao, $format->getId(), $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store($formatDao, $format->getId(), $params['doi']);
 		}
 
 		$format = $formatDao->getById($format->getId(), $publication->getId());
@@ -194,8 +194,8 @@ class PublicationFormatController {
 		} else {
 			list($temporaryFile, $sales) = $this->readDocument($params, $user, $publication, $errors);
 		}
-		if (DoiHelper::requested($params)) {
-			$doiError = DoiHelper::validate($params['doi'], $context->getId());
+		if (OmpApiWriteDoi::requested($params)) {
+			$doiError = OmpApiWriteDoi::validate($params['doi'], $context->getId());
 			if ($doiError) $errors['doi'] = array($doiError);
 		}
 		if (!empty($errors)) {
@@ -205,8 +205,8 @@ class PublicationFormatController {
 		$locale = $submission->getData('locale') ?: $context->getPrimaryLocale();
 		$submissionFile = BookApiHelper::storeFormatFile($temporaryFile, $submission, $format, $locale, $context, $user, $sales);
 
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store(DAORegistry::getDAO('SubmissionFileDAO'), $submissionFile->getId(), $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store(DAORegistry::getDAO('SubmissionFileDAO'), $submissionFile->getId(), $params['doi']);
 			$submissionFile = Services::get('submissionFile')->get($submissionFile->getId());
 		}
 
@@ -250,8 +250,8 @@ class PublicationFormatController {
 				$errors['chapterId'] = array(__('plugins.generic.ompApiWrite.chapter.notFound'));
 			}
 		}
-		if (DoiHelper::requested($params)) {
-			$doiError = DoiHelper::validate($params['doi'], $context->getId(), DoiHelper::get($submissionFile));
+		if (OmpApiWriteDoi::requested($params)) {
+			$doiError = OmpApiWriteDoi::validate($params['doi'], $context->getId(), OmpApiWriteDoi::get($submissionFile));
 			if ($doiError) $errors['doi'] = array($doiError);
 		}
 		if (!empty($errors)) {
@@ -261,8 +261,8 @@ class PublicationFormatController {
 		if (!empty($edit)) {
 			$submissionFile = Services::get('submissionFile')->edit($submissionFile, $edit, $request);
 		}
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store(DAORegistry::getDAO('SubmissionFileDAO'), $submissionFile->getId(), $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store(DAORegistry::getDAO('SubmissionFileDAO'), $submissionFile->getId(), $params['doi']);
 			$submissionFile = Services::get('submissionFile')->get($submissionFile->getId());
 		}
 
@@ -376,8 +376,8 @@ class PublicationFormatController {
 				}
 			}
 		}
-		if (DoiHelper::requested($params)) {
-			$doiError = DoiHelper::validate($params['doi'], $context->getId(), $format ? DoiHelper::get($format) : null);
+		if (OmpApiWriteDoi::requested($params)) {
+			$doiError = OmpApiWriteDoi::validate($params['doi'], $context->getId(), $format ? OmpApiWriteDoi::get($format) : null);
 			if ($doiError) {
 				$errors['doi'] = array($doiError);
 			}
