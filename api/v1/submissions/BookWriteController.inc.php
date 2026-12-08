@@ -22,6 +22,7 @@ import('classes.core.Services');
 import('classes.submission.Submission'); // WORK_TYPE_* constants
 import('lib.pkp.classes.services.interfaces.EntityWriteInterface'); // VALIDATE_ACTION_* constants
 import('plugins.generic.ompApiWrite.classes.BookApiHelper');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteSchema');
 
 class BookWriteController {
 
@@ -83,8 +84,8 @@ class BookWriteController {
 		}
 		$this->validatePublicationProps(VALIDATE_ACTION_ADD, $props, $locale, $context, $errors);
 
-		if (DoiHelper::requested($params)) {
-			$doiError = DoiHelper::validate($params['doi'], $context->getId());
+		if (OmpApiWriteDoi::requested($params)) {
+			$doiError = OmpApiWriteDoi::validate($params['doi'], $context->getId());
 			if ($doiError) $errors['doi'] = array($doiError);
 		}
 
@@ -156,8 +157,8 @@ class BookWriteController {
 		$publication->setData('version', 1);
 		$publication = Services::get('publication')->add($publication, $request);
 
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store($publicationDao, $publication->getId(), $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store($publicationDao, $publication->getId(), $params['doi']);
 		}
 
 		$submission = Services::get('submission')->edit(
@@ -258,8 +259,8 @@ class BookWriteController {
 		}
 		$this->validatePublicationProps(VALIDATE_ACTION_EDIT, $props, $locale, $context, $errors);
 
-		if (DoiHelper::requested($params)) {
-			$doiError = DoiHelper::validate($params['doi'], $context->getId(), DoiHelper::get($publication));
+		if (OmpApiWriteDoi::requested($params)) {
+			$doiError = OmpApiWriteDoi::validate($params['doi'], $context->getId(), OmpApiWriteDoi::get($publication));
 			if ($doiError) $errors['doi'] = array($doiError);
 		}
 
@@ -275,8 +276,8 @@ class BookWriteController {
 		if (!empty($props)) {
 			Services::get('publication')->edit($publication, $props, $request);
 		}
-		if (DoiHelper::requested($params)) {
-			DoiHelper::store(DAORegistry::getDAO('PublicationDAO'), $publication->getId(), $params['doi']);
+		if (OmpApiWriteDoi::requested($params)) {
+			OmpApiWriteDoi::store(DAORegistry::getDAO('PublicationDAO'), $publication->getId(), $params['doi']);
 		}
 		if ($workType !== null && (int) $workType !== (int) $submission->getData('workType')) {
 			Services::get('submission')->edit($submission, array('workType' => $workType), $request);
@@ -443,6 +444,15 @@ class BookWriteController {
 			}
 		}
 
+		if (array_key_exists('funders', $params)) {
+			$props['funders'] = OmpApiWriteSchema::readFunders($params['funders'], $fieldErrors);
+			if ($fieldErrors) $errors['funders'] = $fieldErrors;
+		}
+		if (array_key_exists('crossmarkUpdates', $params)) {
+			$props['crossmarkUpdates'] = OmpApiWriteSchema::readCrossmarkUpdates($params['crossmarkUpdates'], $fieldErrors);
+			if ($fieldErrors) $errors['crossmarkUpdates'] = $fieldErrors;
+		}
+
 		if (isset($props['seriesId'])) {
 			$props['seriesId'] = (int) $props['seriesId'];
 			if (!Application::get()->getSectionDAO()->getById($props['seriesId'], $context->getId())) {
@@ -605,13 +615,13 @@ class BookWriteController {
 			'seriesId' => $publication->getData('seriesId') ? (int) $publication->getData('seriesId') : null,
 			'seriesPosition' => $publication->getData('seriesPosition'),
 			'primaryContactId' => $publication->getData('primaryContactId') ? (int) $publication->getData('primaryContactId') : null,
-			'doi' => DoiHelper::get($publication),
+			'doi' => OmpApiWriteDoi::get($publication),
 			'coverImage' => $publication->getData('coverImage'),
 			'urlPublished' => $request->getDispatcher()->url(
 				$request, ROUTE_PAGE, null, 'catalog', 'book', array($submission->getBestId())
 			),
 		);
-		foreach (array_merge($this->localizedFields, $this->vocabFields, $this->scalarFields) as $field) {
+		foreach (array_merge($this->localizedFields, $this->vocabFields, $this->scalarFields, array('funders', 'crossmarkUpdates')) as $field) {
 			if (!array_key_exists($field, $data)) {
 				$data[$field] = $publication->getData($field);
 			}

@@ -109,3 +109,24 @@ msgstr "Otra serie de esta editorial ya usa ese path."
 
 msgid "plugins.generic.ompApiWrite.series.notEmpty"
 msgstr "La serie todavía tiene libros. Quítalos de la serie o elimínalos antes de borrarla."
+
+msgid "plugins.generic.ompApiWrite.ror.invalid"
+msgstr "El ROR no es válido (ej. https://ror.org/03yrm5c26 o 03yrm5c26)."
+
+msgid "plugins.generic.ompApiWrite.credit.invalid"
+msgstr "Roles CRediT no reconocidos: {$values}. Valores aceptados: {$roles}."
+
+msgid "plugins.generic.ompApiWrite.funders.invalid"
+msgstr "funders debe ser una lista."
+
+msgid "plugins.generic.ompApiWrite.funders.name"
+msgstr "Financiador {$n}: falta el nombre."
+
+msgid "plugins.generic.ompApiWrite.funders.funderId"
+msgstr "Financiador {$n}: funderId debe ser un DOI del Funder Registry (10.13039/…)."
+
+msgid "plugins.generic.ompApiWrite.crossmark.invalid"
+msgstr "crossmarkUpdates debe ser una lista."
+
+msgid "plugins.generic.ompApiWrite.crossmark.item"
+msgstr "Actualización {$n}: requiere type ({$types}), un doi válido y date con formato AAAA-MM-DD."

@@ -16,7 +16,7 @@
 
 import('classes.core.Services');
 import('lib.pkp.classes.submission.SubmissionFile'); // SUBMISSION_FILE_* constants
-import('plugins.generic.ompApiWrite.classes.DoiHelper');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteDoi');
 
 /** OMP sales types for a file inside a publication format. */
 define('OMPAPI_SALES_OPEN_ACCESS', 'openAccess');
@@ -311,7 +311,7 @@ class BookApiHelper {
 			'abstract' => (array) $chapter->getData('abstract'),
 			'pages' => $chapter->getPages(),
 			'datePublished' => $chapter->getDatePublished(),
-			'doi' => DoiHelper::get($chapter),
+			'doi' => OmpApiWriteDoi::get($chapter),
 			'authorIds' => array_map('intval', (array) $chapterAuthorDao->getAuthorIdsByChapterId($chapter->getId())),
 		);
 	}
@@ -335,7 +335,7 @@ class BookApiHelper {
 			'remoteUrl' => $format->getData('remoteUrl'),
 			'urlPath' => $format->getData('urlPath'),
 			'seq' => (int) $format->getSequence(),
-			'doi' => DoiHelper::get($format),
+			'doi' => OmpApiWriteDoi::get($format),
 			'documents' => $documents,
 		);
 	}
@@ -352,7 +352,7 @@ class BookApiHelper {
 			'chapterId' => $submissionFile->getData('chapterId') ? (int) $submissionFile->getData('chapterId') : null,
 			'salesType' => $submissionFile->getData('salesType'),
 			'directSalesPrice' => $submissionFile->getData('directSalesPrice'),
-			'doi' => DoiHelper::get($submissionFile),
+			'doi' => OmpApiWriteDoi::get($submissionFile),
 			'urlDownload' => $request->getDispatcher()->url(
 				$request, ROUTE_PAGE, null, 'catalog', 'download',
 				array($submission->getId(), $format->getBestId(), $submissionFile->getId())

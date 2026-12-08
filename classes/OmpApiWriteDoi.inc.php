@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @file plugins/generic/ompApiWrite/classes/DoiHelper.inc.php
+ * @file plugins/generic/ompApiWrite/classes/OmpApiWriteDoi.inc.php
  *
  * Copyright (c) 2026 VLIM
  * Author: David Prudencio
  * Distributed under the GNU GPL v3. See <https://www.gnu.org/licenses/>.
  *
- * @class DoiHelper
+ * @class OmpApiWriteDoi
  * @ingroup plugins_generic_ompApiWrite
  *
  * @brief Store and validate DOIs on the objects OMP assigns them to:
@@ -18,7 +18,7 @@
  *        changePubId()/deletePubId().
  */
 
-class DoiHelper {
+class OmpApiWriteDoi {
 
 	/**
 	 * Was a `doi` key sent at all? (Distinguishes "not sent" from "clear it".)
@@ -88,13 +88,17 @@ class DoiHelper {
 	}
 
 	/**
-	 * Trim, and treat empty string as "no DOI".
+	 * Trim, drop resolver prefixes (https://doi.org/, dx.doi.org, doi:) and
+	 * treat an empty string as "no DOI".
 	 */
-	protected static function normalize($doi) {
+	public static function normalize($doi) {
 		if ($doi === null) {
 			return null;
 		}
 		$doi = trim((string) $doi);
+		$doi = preg_replace('#^(?:https?://)?(?:dx\.)?doi\.org/#i', '', $doi);
+		$doi = preg_replace('#^doi:\s*#i', '', $doi);
+		$doi = trim(rawurldecode($doi));
 		return $doi === '' ? null : $doi;
 	}
 }

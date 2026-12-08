@@ -109,3 +109,24 @@ msgstr "Another series of this press already uses that path."
 
 msgid "plugins.generic.ompApiWrite.series.notEmpty"
 msgstr "The series still has books. Remove them from the series or delete them first."
+
+msgid "plugins.generic.ompApiWrite.ror.invalid"
+msgstr "The ROR is not valid (e.g. https://ror.org/03yrm5c26 or 03yrm5c26)."
+
+msgid "plugins.generic.ompApiWrite.credit.invalid"
+msgstr "Unknown CRediT roles: {$values}. Accepted values: {$roles}."
+
+msgid "plugins.generic.ompApiWrite.funders.invalid"
+msgstr "funders must be a list."
+
+msgid "plugins.generic.ompApiWrite.funders.name"
+msgstr "Funder {$n}: the name is missing."
+
+msgid "plugins.generic.ompApiWrite.funders.funderId"
+msgstr "Funder {$n}: funderId must be a Funder Registry DOI (10.13039/…)."
+
+msgid "plugins.generic.ompApiWrite.crossmark.invalid"
+msgstr "crossmarkUpdates must be a list."
+
+msgid "plugins.generic.ompApiWrite.crossmark.item"
+msgstr "Update {$n}: needs type ({$types}), a valid doi and date as YYYY-MM-DD."
