@@ -20,6 +20,7 @@
 
 import('classes.core.Services');
 import('plugins.generic.ompApiWrite.classes.BookApiHelper');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteJson');
 
 class SeriesWriteController {
 
@@ -74,6 +75,7 @@ class SeriesWriteController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$errors = array();
 		$locale = $this->readLocale($params, $context, $errors);
@@ -117,6 +119,7 @@ class SeriesWriteController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$errors = array();
 		$locale = $this->readLocale($params, $context, $errors);

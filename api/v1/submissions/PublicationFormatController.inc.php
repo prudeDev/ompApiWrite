@@ -26,6 +26,7 @@
 
 import('classes.core.Services');
 import('plugins.generic.ompApiWrite.classes.BookApiHelper');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteJson');
 
 class PublicationFormatController {
 
@@ -71,6 +72,7 @@ class PublicationFormatController {
 		}
 		list($submission, $publication) = $found;
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$locale = $submission->getData('locale') ?: $context->getPrimaryLocale();
 
@@ -126,6 +128,7 @@ class PublicationFormatController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$locale = $submission->getData('locale') ?: $context->getPrimaryLocale();
 
@@ -187,6 +190,7 @@ class PublicationFormatController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$errors = array();
 		if (empty($params['temporaryFileId'])) {
@@ -228,6 +232,7 @@ class PublicationFormatController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$errors = array();
 		$edit = array();
