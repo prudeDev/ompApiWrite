@@ -21,6 +21,7 @@
 import('classes.core.Services');
 import('plugins.generic.ompApiWrite.classes.BookApiHelper');
 import('plugins.generic.ompApiWrite.classes.OmpApiWriteSchema');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteJson');
 
 // ORCID public API — readable without OAuth, unlike the member API.
 define('OMPAPI_ORCID_PUBLIC_API', 'https://pub.orcid.org/');
@@ -70,6 +71,7 @@ class AuthorWriteController {
 			return BookApiHelper::publishedConflict($response);
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$raw = (array) $slimRequest->getParsedBody();
 		$makePrimary = !empty($raw['primaryContact']);
 		$params = $this->prepareAuthorParams($raw, $context, $this->bookLocale($submission, $context), VALIDATE_ACTION_ADD, $errors);
@@ -107,6 +109,7 @@ class AuthorWriteController {
 			return BookApiHelper::publishedConflict($response);
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$raw = (array) $slimRequest->getParsedBody();
 		$makePrimary = !empty($raw['primaryContact']);
 		$params = $this->prepareAuthorParams($raw, $context, $this->bookLocale($submission, $context), VALIDATE_ACTION_EDIT, $errors);

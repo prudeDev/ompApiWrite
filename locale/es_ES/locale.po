@@ -163,3 +163,6 @@ msgstr "El libro {$id} no existe en esta editorial."
 
 msgid "plugins.generic.ompApiWrite.export.failed"
 msgstr "La exportación nativa no devolvió XML."
+
+msgid "plugins.generic.ompApiWrite.invalidJson"
+msgstr "El cuerpo de la petición no es JSON válido ({$detail}). Revisa la codificación (UTF-8) y la sintaxis."

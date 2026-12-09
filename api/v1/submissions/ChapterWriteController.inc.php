@@ -20,6 +20,7 @@
 
 import('classes.core.Services');
 import('plugins.generic.ompApiWrite.classes.BookApiHelper');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteJson');
 
 class ChapterWriteController {
 
@@ -66,6 +67,7 @@ class ChapterWriteController {
 			return BookApiHelper::publishedConflict($response);
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$locale = $submission->getData('locale') ?: $context->getPrimaryLocale();
 
@@ -118,6 +120,7 @@ class ChapterWriteController {
 			return BookApiHelper::publishedConflict($response);
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$locale = $submission->getData('locale') ?: $context->getPrimaryLocale();
 

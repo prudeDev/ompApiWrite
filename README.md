@@ -67,6 +67,7 @@ curl -H "Authorization: Bearer <TOKEN>" \
 | `404 endpointNotFound` | Plugin no habilitado en esa editorial, o falta `<class>` en `version.xml` |
 | `403` | Falta `Authorization: Bearer`, o el usuario no es Gestor |
 | `400 csrfInvalid` | Se está autenticando con cookie de sesión en lugar del token |
+| `400 invalidJson` | El cuerpo no es JSON válido: revisa la sintaxis y que vaya en UTF-8 (en Windows, los acentos en la línea de comandos de `curl` se corrompen; usa `--data-binary @archivo.json`) |
 
 ## Autenticación
 

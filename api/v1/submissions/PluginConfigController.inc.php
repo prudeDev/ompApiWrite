@@ -20,6 +20,7 @@
  */
 
 import('classes.core.Services');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteJson');
 
 class PluginConfigController {
 
@@ -97,6 +98,7 @@ class PluginConfigController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 		$key = $args['plugin'];
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 
 		if ($key === 'oai') {
@@ -151,6 +153,7 @@ class PluginConfigController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$ids = isset($params['submissionIds']) ? $params['submissionIds'] : null;
 		if (!is_array($ids) || !$ids || count($ids) > 50) {

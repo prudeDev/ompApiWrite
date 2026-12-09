@@ -20,6 +20,8 @@
  *   GET  /index.php/index/api/v1/contexts/export[?format=csv]
  */
 
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteJson');
+
 class ContextWriteController {
 
 	/**
@@ -56,6 +58,7 @@ class ContextWriteController {
 			return $response->withStatus(404)->withJsonError('api.submissions.404.siteWideEndpoint');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$body = $slimRequest->getParsedBody();
 		$presses = isset($body['presses']) ? $body['presses'] : null;
 		if (!is_array($presses) || empty($presses)) {

@@ -23,6 +23,7 @@ import('classes.submission.Submission'); // WORK_TYPE_* constants
 import('lib.pkp.classes.services.interfaces.EntityWriteInterface'); // VALIDATE_ACTION_* constants
 import('plugins.generic.ompApiWrite.classes.BookApiHelper');
 import('plugins.generic.ompApiWrite.classes.OmpApiWriteSchema');
+import('plugins.generic.ompApiWrite.classes.OmpApiWriteJson');
 
 class BookWriteController {
 
@@ -63,6 +64,7 @@ class BookWriteController {
 			return $response->withStatus(404)->withJsonError('api.404.resourceNotFound');
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 
 		$locale = !empty($params['locale']) ? (string) $params['locale'] : $context->getPrimaryLocale();
@@ -248,6 +250,7 @@ class BookWriteController {
 			return BookApiHelper::publishedConflict($response);
 		}
 
+		if ($invalid = OmpApiWriteJson::invalid($slimRequest, $response)) return $invalid;
 		$params = (array) $slimRequest->getParsedBody();
 		$locale = $submission->getData('locale') ?: $context->getPrimaryLocale();
 
