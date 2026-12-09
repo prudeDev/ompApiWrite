@@ -23,11 +23,11 @@ import('classes.core.Services');
 
 class PluginConfigController {
 
-	/** Plugins exposed: key => [category, plugin name, settings => type]. */
+	/** Plugins exposed: key => [category, plugin name, folder, settings => type]. */
 	const CATALOG = array(
 		'doi' => array(
 			'category' => 'pubIds',
-			'name' => 'doipubidplugin',
+			'name' => 'doipubidplugin', 'dir' => 'doi',
 			'settings' => array(
 				'doiPrefix' => 'doiPrefix',
 				'enablePublicationDoi' => 'bool',
@@ -41,10 +41,10 @@ class PluginConfigController {
 				'doiSubmissionFileSuffixPattern' => 'string',
 			),
 		),
-		'googleScholar' => array('category' => 'generic', 'name' => 'googlescholarplugin', 'settings' => array()),
-		'dublinCore' => array('category' => 'generic', 'name' => 'dublincoremetaplugin', 'settings' => array()),
-		'webFeed' => array('category' => 'generic', 'name' => 'webfeedplugin', 'settings' => array()),
-		'acron' => array('category' => 'generic', 'name' => 'acronplugin', 'settings' => array()),
+		'googleScholar' => array('category' => 'generic', 'name' => 'googlescholarplugin', 'dir' => 'googleScholar', 'settings' => array()),
+		'dublinCore' => array('category' => 'generic', 'name' => 'dublincoremetaplugin', 'dir' => 'dublinCoreMeta', 'settings' => array()),
+		'webFeed' => array('category' => 'generic', 'name' => 'webfeedplugin', 'dir' => 'webFeed', 'settings' => array()),
+		'acron' => array('category' => 'generic', 'name' => 'acronplugin', 'dir' => 'acron', 'settings' => array()),
 	);
 
 	/** DOI suffix modes of the OMP 3.3 DOI plugin. */
@@ -131,7 +131,8 @@ class PluginConfigController {
 			$plugin->updateSetting($contextId, $name, $value);
 		}
 		if (array_key_exists('enabled', $params)) {
-			$plugin->updateSetting($contextId, 'enabled', $params['enabled']);
+			// setEnabled() stores site plugins (acron) under context 0
+			$plugin->setEnabled($params['enabled']);
 		}
 
 		return $response->withJson($this->pluginState($key, $contextId), 200);
@@ -254,7 +255,7 @@ class PluginConfigController {
 		}
 		return array(
 			'installed' => true,
-			'enabled' => (bool) $plugin->getSetting($contextId, 'enabled'),
+			'enabled' => (bool) $plugin->getEnabled(),
 			'settings' => (object) $settings,
 		);
 	}
@@ -264,7 +265,8 @@ class PluginConfigController {
 	 */
 	protected function loadPlugin($key) {
 		$entry = self::CATALOG[$key];
-		PluginRegistry::loadCategory($entry['category'], true);
-		return PluginRegistry::getPlugin($entry['category'], $entry['name']);
+		// Disabled plugins are not loaded by OJS/OMP: load this one from its folder
+		$plugin = PluginRegistry::getPlugin($entry['category'], $entry['name']);
+		return $plugin ?: PluginRegistry::loadPlugin($entry['category'], $entry['dir']);
 	}
 }
