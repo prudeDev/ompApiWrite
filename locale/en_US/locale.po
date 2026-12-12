@@ -166,3 +166,12 @@ msgstr "The native export returned no XML."
 
 msgid "plugins.generic.ompApiWrite.invalidJson"
 msgstr "The request body is not valid JSON ({$detail}). Check the encoding (UTF-8) and the syntax."
+
+msgid "plugins.generic.ompApiWrite.config.insideSettings"
+msgstr "{$name} goes inside \"settings\"."
+
+msgid "plugins.generic.ompApiWrite.config.unknownField"
+msgstr "{$name} is not a field of this endpoint."
+
+msgid "plugins.generic.ompApiWrite.config.empty"
+msgstr "Nothing to change: send {$fields}."

@@ -393,6 +393,8 @@ Solo se pueden cambiar los ajustes de esta lista; cualquier otro se rechaza con 
 
 - `doi`: `doiPrefix` (10.xxxx), `doiSuffix` (`default`, `pattern`, `customId`), `enablePublicationDoi`, `enableChapterDoi`, `enableRepresentationDoi`, `enableSubmissionFileDoi` y los patrones `doi*SuffixPattern`.
 
+El cuerpo solo lleva `enabled` y `settings`. Un campo fuera de esos (por ejemplo un ajuste suelto que debía ir dentro de `settings`) o un cuerpo sin ninguno de los dos se rechaza con 400, en lugar de responder 200 sin guardar nada.
+
 El sitemap es parte de OMP y siempre está activo; la respuesta solo da su URL.
 
 ```json
