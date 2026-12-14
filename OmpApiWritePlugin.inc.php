@@ -225,7 +225,12 @@ class OmpApiWritePlugin extends GenericPlugin {
 		$roles = array(ROLE_ID_SITE_ADMIN);
 
 		$this->route($endpoints, 'POST', $base . '/bulk', $controller, 'bulkAdd', $roles);
-		$this->route($endpoints, 'GET', $base . '/export', $controller, 'export', $roles);
+		// Prepended: the core GET /{contextId} would capture it
+		array_unshift($endpoints['GET'], array(
+			'pattern' => $base . '/export',
+			'handler' => array($controller, 'export'),
+			'roles' => $roles,
+		));
 	}
 
 	/**
