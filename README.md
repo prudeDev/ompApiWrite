@@ -174,6 +174,7 @@ POST /submissions/books/series
 | `coverImageLocale` | string | Idioma de la portada (por defecto, el del libro) |
 | `authors` | lista | **Solo al crear.** Ver *Autores*. El primero es el contacto principal |
 | `temporaryFileId` | int | **Solo al crear.** Crea un formato digital con ese archivo |
+| `remoteUrl` | string | **Solo al crear.** URL `http(s)` del PDF: crea el formato digital con esa URL en lugar de un archivo (tiene prioridad sobre `temporaryFileId`) |
 | `isbn` | string | **Solo al crear.** ISBN de 10 o 13 dígitos (con o sin guiones). Se guarda como código de identificación ONIX del formato digital (`15` ISBN-13, `02` ISBN-10); sin `temporaryFileId` el formato se crea sin archivo |
 | `formatName` | string | Nombre de ese formato (por defecto `"PDF"`) |
 | `salesType` / `price` | | Cómo se ofrece ese archivo (ver *Venta y acceso*) |
@@ -286,6 +287,7 @@ Respuesta `201`: el libro completo, el mismo cuerpo que devuelve `GET
 | `authorIds` | IDs de autores **de esta misma publicación**, en orden. Al editar se reemplaza la lista completa |
 | `seq` | Posición. Por defecto, al final |
 | `doi` | DOI del capítulo |
+| `remoteUrl` | URL `http(s)` del PDF del capítulo, en lugar de subir el archivo. Vacío o `null` la quita. Si el capítulo también tiene archivo, ompTheme muestra la URL |
 
 ---
 
@@ -312,7 +314,7 @@ Respuesta `201`: el libro completo, el mismo cuerpo que devuelve `GET
 | `physicalFormat` | `true` para impreso. Por defecto `false` (digital) |
 | `entryKey` | Código ONIX de forma de producto. Por defecto `DA` (digital) o `BC` (rústica) |
 | `isApproved`, `isAvailable` | Por defecto `true`. Si alguno es `false`, el formato no se muestra en el catálogo |
-| `remoteUrl` | Para un formato que se vende u hospeda fuera de OMP |
+| `remoteUrl` | URL `http(s)` de un formato que se vende u hospeda fuera de OMP |
 | `urlPath`, `seq`, `doi` | |
 | `temporaryFileId`, `chapterId`, `salesType`, `price` | Primer archivo, opcional |
 

@@ -54,6 +54,7 @@ class ChapterWriteController {
 	 *   authorIds      [int]  contributors of this publication, in order
 	 *   seq            int    position (default: last)
 	 *   doi            string
+	 *   remoteUrl      string  PDF of the chapter hosted elsewhere (http/https)
 	 */
 	public function addChapter($slimRequest, $response, $args) {
 		$request = Application::get()->getRequest();
@@ -214,6 +215,10 @@ class ChapterWriteController {
 			}
 		}
 
+		if (!empty($params['remoteUrl']) && !BookApiHelper::isValidRemoteUrl($params['remoteUrl'])) {
+			$errors['remoteUrl'] = array(__('plugins.generic.ompApiWrite.format.invalidUrl'));
+		}
+
 		if (isset($params['authorIds'])) {
 			if (!is_array($params['authorIds'])) {
 				$errors['authorIds'] = array(__('plugins.generic.ompApiWrite.chapter.invalidAuthors'));
@@ -256,6 +261,9 @@ class ChapterWriteController {
 		}
 		if (array_key_exists('datePublished', $params)) {
 			$chapter->setDatePublished($params['datePublished'] ?: null);
+		}
+		if (array_key_exists('remoteUrl', $params)) {
+			$chapter->setData('remoteUrl', $params['remoteUrl'] ?: null);
 		}
 	}
 

@@ -51,6 +51,7 @@ class BookWriteController {
 	 *   authors         [ { givenName, familyName, email, isVolumeEditor, orcid, ... } ]
 	 *   coverImageTemporaryFileId, coverImageAltText
 	 *   temporaryFileId  a PDF: creates a "PDF" digital format holding it
+	 *   remoteUrl        http(s) URL of the PDF, instead of temporaryFileId
 	 *   formatName       name of that format (default "PDF")
 	 *   salesType/price  how that file is offered (default open access)
 	 *
@@ -112,8 +113,13 @@ class BookWriteController {
 			}
 		}
 
+		$remoteUrl = !empty($params['remoteUrl']) ? $params['remoteUrl'] : null;
+		if ($remoteUrl && !BookApiHelper::isValidRemoteUrl($remoteUrl)) {
+			$errors['remoteUrl'] = array(__('plugins.generic.ompApiWrite.format.invalidUrl'));
+		}
+
 		$temporaryFile = null;
-		if (!empty($params['temporaryFileId'])) {
+		if (!$remoteUrl && !empty($params['temporaryFileId'])) {
 			$temporaryFile = BookApiHelper::temporaryFile($params['temporaryFileId'], $user);
 			if (!$temporaryFile) {
 				$errors['temporaryFileId'] = array(__('common.uploadFailed'));
@@ -192,9 +198,9 @@ class BookWriteController {
 		}
 
 		// --- 4. Optional digital format with the PDF (and the ISBN) ---
-		if ($temporaryFile || $isbn) {
+		if ($temporaryFile || $remoteUrl || $isbn) {
 			$format = $this->newDigitalFormat(
-				$publication, !empty($params['formatName']) ? (string) $params['formatName'] : 'PDF', $locale
+				$publication, !empty($params['formatName']) ? (string) $params['formatName'] : 'PDF', $locale, $remoteUrl
 			);
 			if ($temporaryFile) {
 				BookApiHelper::storeFormatFile($temporaryFile, $submission, $format, $locale, $context, $user, array(
@@ -555,7 +561,7 @@ class BookWriteController {
 	 * A digital publication format, approved and available, so its files go
 	 * public as soon as the book is published.
 	 */
-	protected function newDigitalFormat($publication, $name, $locale) {
+	protected function newDigitalFormat($publication, $name, $locale, $remoteUrl = null) {
 		$formatDao = DAORegistry::getDAO('PublicationFormatDAO'); /* @var $formatDao PublicationFormatDAO */
 		$format = $formatDao->newDataObject();
 		$format->setData('publicationId', $publication->getId());
@@ -565,6 +571,7 @@ class BookWriteController {
 		$format->setIsApproved(true);
 		$format->setIsAvailable(true);
 		$format->setSequence(0);
+		if ($remoteUrl) $format->setData('remoteUrl', $remoteUrl);
 		$formatId = $formatDao->insertObject($format);
 		return $formatDao->getById($formatId, $publication->getId());
 	}
