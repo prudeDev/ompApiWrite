@@ -37,8 +37,20 @@ class OmpApiWritePlugin extends GenericPlugin {
 			// ROR, CRediT, funders and Crossmark updates. See OmpApiWriteSchema.
 			$this->import('classes.OmpApiWriteSchema');
 			OmpApiWriteSchema::register();
+			// Remote PDF of a chapter, stored as a chapter setting
+			HookRegistry::register('chapterdao::getAdditionalFieldNames', array($this, 'addChapterFields'));
 		}
 		return $success;
+	}
+
+	/**
+	 * Hook callback for 'chapterdao::getAdditionalFieldNames'.
+	 *
+	 * $args = array($dao, &$fieldNames)
+	 */
+	public function addChapterFields($hookName, $args) {
+		$args[1][] = 'remoteUrl';
+		return false;
 	}
 
 	/**

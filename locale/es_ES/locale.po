@@ -57,7 +57,7 @@ msgid "plugins.generic.ompApiWrite.format.invalidEntryKey"
 msgstr "entryKey debe ser un código ONIX de forma de producto de 2 caracteres (ej. DA, BC, BB)."
 
 msgid "plugins.generic.ompApiWrite.format.invalidUrl"
-msgstr "remoteUrl debe ser una URL válida."
+msgstr "remoteUrl debe ser una URL válida que empiece con http:// o https://."
 
 msgid "plugins.generic.ompApiWrite.format.invalidUrlPath"
 msgstr "urlPath solo admite letras, números, '.', '-' y '_', y no puede ser solo números."

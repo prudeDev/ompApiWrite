@@ -293,6 +293,13 @@ class BookApiHelper {
 		return (bool) $chapterDao->getChapter((int) $chapterId, $publication->getId());
 	}
 
+	/**
+	 * Only absolute http(s) URLs are accepted as remote PDFs.
+	 */
+	public static function isValidRemoteUrl($url) {
+		return is_string($url) && filter_var($url, FILTER_VALIDATE_URL) && preg_match('#^https?://#i', $url);
+	}
+
 	//
 	// JSON payloads
 	//
@@ -311,6 +318,7 @@ class BookApiHelper {
 			'abstract' => (array) $chapter->getData('abstract'),
 			'pages' => $chapter->getPages(),
 			'datePublished' => $chapter->getDatePublished(),
+			'remoteUrl' => $chapter->getData('remoteUrl') ?: null,
 			'doi' => OmpApiWriteDoi::get($chapter),
 			'authorIds' => array_map('intval', (array) $chapterAuthorDao->getAuthorIdsByChapterId($chapter->getId())),
 		);

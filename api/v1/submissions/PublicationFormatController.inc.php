@@ -366,7 +366,7 @@ class PublicationFormatController {
 		if (!empty($params['entryKey']) && !preg_match('/^[A-Z0-9]{2}$/', (string) $params['entryKey'])) {
 			$errors['entryKey'] = array(__('plugins.generic.ompApiWrite.format.invalidEntryKey'));
 		}
-		if (!empty($params['remoteUrl']) && !filter_var($params['remoteUrl'], FILTER_VALIDATE_URL)) {
+		if (!empty($params['remoteUrl']) && !BookApiHelper::isValidRemoteUrl($params['remoteUrl'])) {
 			$errors['remoteUrl'] = array(__('plugins.generic.ompApiWrite.format.invalidUrl'));
 		}
 		if (!empty($params['urlPath'])) {
