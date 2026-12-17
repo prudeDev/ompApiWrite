@@ -340,7 +340,7 @@ class BookApiHelper {
 			'physicalFormat' => (bool) $format->getPhysicalFormat(),
 			'isApproved' => (bool) $format->getIsApproved(),
 			'isAvailable' => (bool) $format->getIsAvailable(),
-			'remoteUrl' => $format->getData('remoteUrl'),
+			'remoteUrl' => $format->getRemoteURL() ?: null,
 			'urlPath' => $format->getData('urlPath'),
 			'seq' => (int) $format->getSequence(),
 			'doi' => OmpApiWriteDoi::get($format),

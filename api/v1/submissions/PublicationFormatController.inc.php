@@ -403,7 +403,7 @@ class PublicationFormatController {
 			$format->setData('name', $name);
 		}
 		if (!empty($params['entryKey'])) $format->setEntryKey((string) $params['entryKey']);
-		if (array_key_exists('remoteUrl', $params)) $format->setData('remoteUrl', $params['remoteUrl'] ?: null);
+		if (array_key_exists('remoteUrl', $params)) $format->setRemoteURL($params['remoteUrl'] ?: null);
 		if (array_key_exists('urlPath', $params)) $format->setData('urlPath', $params['urlPath'] ?: null);
 		if (isset($params['seq'])) $format->setSequence((int) $params['seq']);
 		if (array_key_exists('isApproved', $params)) $format->setIsApproved((bool) $params['isApproved']);

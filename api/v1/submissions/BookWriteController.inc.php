@@ -571,7 +571,7 @@ class BookWriteController {
 		$format->setIsApproved(true);
 		$format->setIsAvailable(true);
 		$format->setSequence(0);
-		if ($remoteUrl) $format->setData('remoteUrl', $remoteUrl);
+		if ($remoteUrl) $format->setRemoteURL($remoteUrl);
 		$formatId = $formatDao->insertObject($format);
 		return $formatDao->getById($formatId, $publication->getId());
 	}
